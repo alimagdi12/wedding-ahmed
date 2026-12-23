@@ -1,0 +1,45 @@
+<section class="section section--espresso film" id="film" aria-labelledby="film-title">
+  <div class="film__glow" aria-hidden="true"></div>
+  <div class="container">
+    <app-section-heading [title]="copy.filmTitle" [subtitle]="copy.filmSub" tone="light" eyebrow="Film · الفيلم" />
+
+    <div class="frame" #frame appReveal="scale" [revealDuration]="1.5">
+      <span class="frame__edge" aria-hidden="true"></span>
+      <div class="frame__media" [style.aspect-ratio]="film.width + ' / ' + film.height">
+        <video
+          #video
+          [poster]="film.poster + '.jpg'"
+          [controls]="started()"
+          preload="metadata"
+          playsinline
+          [attr.width]="film.width"
+          [attr.height]="film.height"
+          (play)="onPlay()"
+          (pause)="onPause()"
+          (ended)="onEnded()"
+        >
+          <source [src]="film.src" type="video/mp4" />
+        </video>
+
+        @if (!started()) {
+          <div class="cover">
+            <div class="cover__gradient" aria-hidden="true"></div>
+            <button type="button" class="cover__play" (click)="play()" [attr.aria-label]="copy.playFilm.en + ' · ' + copy.playFilm.ar">
+              <span class="cover__ring" aria-hidden="true"></span>
+              <span class="cover__ring cover__ring--2" aria-hidden="true"></span>
+              <lucide-icon [img]="icons.Play" [size]="26" [strokeWidth]="1.4" />
+            </button>
+            <p class="cover__label">
+              <span class="en">{{ copy.playFilm.en }}</span>
+              <span class="ar" dir="rtl" lang="ar">{{ copy.playFilm.ar }}</span>
+            </p>
+          </div>
+        }
+
+        <button type="button" class="frame__fullscreen" (click)="fullscreen()" [attr.aria-label]="copy.fullscreen.en + ' · ' + copy.fullscreen.ar">
+          <lucide-icon [img]="icons.Maximize2" [size]="18" [strokeWidth]="1.6" />
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

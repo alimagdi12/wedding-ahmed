@@ -1,0 +1,69 @@
+<div class="intro" #root role="dialog" aria-label="Wedding invitation — opening">
+  <div class="intro__bg" #bg aria-hidden="true"></div>
+  <div class="intro__particles" #particles>
+    <app-gold-particles [count]="70" [opacity]="0.75" />
+  </div>
+
+  <div class="doors" aria-hidden="true">
+    <div class="door door--left" #doorLeft>
+      <div class="door__panel"><span class="door__gem"></span></div>
+    </div>
+    <div class="door door--right" #doorRight>
+      <div class="door__panel"><span class="door__gem"></span></div>
+    </div>
+    <div class="seam-glow" #glow></div>
+  </div>
+
+  <div class="stage" #stage>
+    <svg class="medallion" #medallion viewBox="0 0 240 240" aria-hidden="true">
+      <circle class="ring" cx="120" cy="120" r="112" pathLength="1" data-ring />
+      <circle class="ring ring--thin" cx="120" cy="120" r="104" pathLength="1" data-ring />
+      <circle class="ring ring--dots" cx="120" cy="120" r="108" data-mark />
+      <g class="diamonds" fill="var(--gold)" data-mark>
+        <path d="M120 4l3.5 5-3.5 5-3.5-5z" />
+        <path d="M120 226l3.5 5-3.5 5-3.5-5z" />
+        <path d="M4 120l5-3.5 5 3.5-5 3.5z" />
+        <path d="M226 120l5-3.5 5 3.5-5 3.5z" />
+      </g>
+      <text class="initials" x="120" y="131" text-anchor="middle" data-mark>
+        {{ initials.groom }}<tspan class="initials__amp" dx="4" dy="-2">&amp;</tspan><tspan dx="4" dy="2">{{ initials.bride }}</tspan>
+      </text>
+      <path d="M78 156h84" class="initials__rule" data-mark />
+      <text class="mono-date" x="120" y="178" text-anchor="middle" data-mark>{{ cfg.event.dateNumeric }}</text>
+    </svg>
+
+    <p class="stage__invited en" data-stage>{{ copy.youAreInvited.en }}</p>
+    <p class="stage__invited ar" dir="rtl" lang="ar" data-stage>{{ copy.youAreInvited.ar }}</p>
+
+    <h1 class="stage__names en-script" data-stage>
+      <span>{{ cfg.couple.groom.en }}</span>
+      <span class="stage__amp">&amp;</span>
+      <span>{{ cfg.couple.bride.en }}</span>
+    </h1>
+    <p class="stage__names-ar ar ar-script" dir="rtl" lang="ar" data-stage>
+      {{ cfg.couple.groom.ar }} <span class="stage__waw">و</span> {{ cfg.couple.bride.ar }}
+    </p>
+
+    <p class="stage__date en" data-stage>{{ cfg.event.dateFull.en }}</p>
+    <p class="stage__date ar" dir="rtl" lang="ar" data-stage>{{ cfg.event.dateFull.ar }}</p>
+
+    <div class="stage__actions" data-stage>
+      <button type="button" class="btn-gold" (click)="open(true)" [disabled]="opening()">
+        <span class="en">{{ copy.openInvitation.en }}</span>
+        <span class="sep">✦</span>
+        <span class="ar" dir="rtl" lang="ar">{{ copy.openInvitation.ar }}</span>
+      </button>
+      <button type="button" class="stage__quiet" (click)="open(false)" [disabled]="opening()">
+        <span class="en">{{ copy.enterQuietly.en }}</span>
+        <span class="dot">·</span>
+        <span class="ar" dir="rtl" lang="ar">{{ copy.enterQuietly.ar }}</span>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="intro__skip" (click)="skip()" [disabled]="opening()">
+    <span class="en">{{ copy.skip.en }}</span>
+    <span class="dot">·</span>
+    <span class="ar" dir="rtl" lang="ar">{{ copy.skip.ar }}</span>
+  </button>
+</div>

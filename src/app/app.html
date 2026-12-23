@@ -1,0 +1,19 @@
+@if (state.intro() !== 'done' && cfg.intro.enabled) {
+  <app-intro (done)="onIntroDone()" />
+}
+
+<main [attr.aria-hidden]="state.intro() === 'playing' ? 'true' : null" [attr.inert]="state.intro() === 'playing' ? '' : null">
+  <app-hero />
+  <app-invitation />
+  <app-countdown />
+  <app-gallery />
+  @if (showFilm) {
+    <app-film />
+  }
+  <app-interlude />
+  <app-details />
+  <app-closing />
+</main>
+
+<app-music-control />
+<app-back-to-top />

@@ -1,0 +1,79 @@
+<section class="section section--cream gallery" id="memories" aria-labelledby="memories-title">
+  <div class="container">
+    <app-section-heading [title]="copy.galleryTitle" [subtitle]="copy.gallerySub" eyebrow="Gallery · المعرض" />
+
+    <div class="grid" [class.grid--single]="photos.length === 1">
+      @for (photo of photos; track photo.src; let i = $index) {
+        <figure class="item" [class]="'item item--' + (photo.span || 'normal')" appReveal="clip" [revealDelay]="(i % 3) * 0.15">
+          <button
+            type="button"
+            class="item__button"
+            (click)="open(i)"
+            [attr.aria-label]="(photo.caption?.en || photo.alt.en) + ' — ' + (photo.caption?.ar || photo.alt.ar)"
+          >
+            <span class="item__frame" aria-hidden="true"></span>
+            <picture>
+              <source type="image/webp" [srcset]="photo.src + '.webp'" />
+              <img
+                [src]="photo.src + '.jpg'"
+                [alt]="photo.alt.en"
+                [width]="photo.width"
+                [height]="photo.height"
+                [style.background-image]="'url(' + photo.src + '-tiny.jpg)'"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            @if (photo.caption; as cap) {
+              <figcaption class="item__caption">
+                <span class="en">{{ cap.en }}</span>
+                <span class="ar" dir="rtl" lang="ar">{{ cap.ar }}</span>
+              </figcaption>
+            }
+          </button>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+@if (current(); as photo) {
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="photo.alt.en"
+    data-lenis-prevent
+    (click)="close()"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    <button type="button" class="lightbox__close" (click)="close()" aria-label="Close · إغلاق">
+      <lucide-icon [img]="icons.X" [size]="22" />
+    </button>
+
+    @if (hasMany) {
+      <button type="button" class="lightbox__nav lightbox__nav--prev" (click)="next(-1); $event.stopPropagation()" aria-label="Previous · السابق">
+        <lucide-icon [img]="icons.ChevronLeft" [size]="26" />
+      </button>
+      <button type="button" class="lightbox__nav lightbox__nav--next" (click)="next(1); $event.stopPropagation()" aria-label="Next · التالي">
+        <lucide-icon [img]="icons.ChevronRight" [size]="26" />
+      </button>
+    }
+
+    <figure class="lightbox__figure" (click)="$event.stopPropagation()">
+      @for (p of [photo]; track p.src) {
+        <picture class="lightbox__picture">
+          <source type="image/webp" [srcset]="p.src + '.webp'" />
+          <img [src]="p.src + '.jpg'" [alt]="p.alt.en" decoding="async" />
+        </picture>
+      }
+      @if (photo.caption; as cap) {
+        <figcaption class="lightbox__caption">
+          <span class="en">{{ cap.en }}</span>
+          <span class="ar" dir="rtl" lang="ar">{{ cap.ar }}</span>
+        </figcaption>
+      }
+    </figure>
+  </div>
+}

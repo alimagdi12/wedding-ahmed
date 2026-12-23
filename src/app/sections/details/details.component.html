@@ -1,0 +1,68 @@
+<section class="section section--ivory details" id="details" aria-labelledby="details-title">
+  <div class="container">
+    <app-section-heading [title]="copy.detailsTitle" [subtitle]="copy.detailsSub" eyebrow="Details · التفاصيل" />
+
+    <div class="facts" [class.facts--four]="!!time" appReveal="stagger" [revealStagger]="0.14">
+      <article class="fact">
+        <lucide-icon class="fact__icon" [img]="icons.Sun" [size]="22" [strokeWidth]="1.3" />
+        <p class="fact__label"><span class="en">{{ copy.dayLabel.en }}</span><span class="ar" dir="rtl" lang="ar">{{ copy.dayLabel.ar }}</span></p>
+        <p class="fact__en en">{{ cfg.event.dayName.en }}</p>
+        <p class="fact__ar ar ar-display" dir="rtl" lang="ar">{{ cfg.event.dayName.ar }}</p>
+      </article>
+
+      <article class="fact">
+        <lucide-icon class="fact__icon" [img]="icons.CalendarDays" [size]="22" [strokeWidth]="1.3" />
+        <p class="fact__label"><span class="en">{{ copy.dateLabel.en }}</span><span class="ar" dir="rtl" lang="ar">{{ copy.dateLabel.ar }}</span></p>
+        <p class="fact__en en">{{ cfg.event.dateLong.en }}</p>
+        <p class="fact__ar ar ar-display" dir="rtl" lang="ar">{{ cfg.event.dateLong.ar }}</p>
+      </article>
+
+      @if (time) {
+        <article class="fact">
+          <lucide-icon class="fact__icon" [img]="icons.Clock" [size]="22" [strokeWidth]="1.3" />
+          <p class="fact__label"><span class="en">{{ copy.timeLabel.en }}</span><span class="ar" dir="rtl" lang="ar">{{ copy.timeLabel.ar }}</span></p>
+          <p class="fact__en en">{{ time.en }}</p>
+          <p class="fact__ar ar ar-display" dir="rtl" lang="ar">{{ time.ar }}</p>
+        </article>
+      }
+
+      <article class="fact">
+        <lucide-icon class="fact__icon" [img]="icons.MapPin" [size]="22" [strokeWidth]="1.3" />
+        <p class="fact__label"><span class="en">{{ copy.venueLabel.en }}</span><span class="ar" dir="rtl" lang="ar">{{ copy.venueLabel.ar }}</span></p>
+        <p class="fact__en en">{{ cfg.venue.name.en }}</p>
+        <p class="fact__ar ar ar-display" dir="rtl" lang="ar">{{ cfg.venue.name.ar }}</p>
+      </article>
+    </div>
+
+    <article class="location paper gilded" appReveal="scale" [revealDuration]="1.4">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner br"></span><span class="corner bl"></span>
+      <div class="location__inner">
+        <div class="location__text">
+          <p class="eyebrow">Location · الموقع</p>
+          <h3 class="location__name en">{{ cfg.venue.name.en }}</h3>
+          <h3 class="location__name ar ar-display" dir="rtl" lang="ar">{{ cfg.venue.name.ar }}</h3>
+          <p class="location__city en">{{ cfg.venue.city.en }}</p>
+          <p class="location__city ar" dir="rtl" lang="ar">{{ cfg.venue.city.ar }}</p>
+          <a class="btn-dark location__cta" [href]="cfg.venue.mapsUrl" target="_blank" rel="noopener noreferrer">
+            <lucide-icon [img]="icons.Navigation" [size]="16" [strokeWidth]="1.6" />
+            <span class="en">{{ copy.directions.en }}</span>
+            <span class="sep">|</span>
+            <span class="ar" dir="rtl" lang="ar">{{ copy.directions.ar }}</span>
+          </a>
+        </div>
+
+        @if (mapUrl) {
+          <div class="location__map">
+            <iframe
+              [src]="mapUrl"
+              title="Map · الخريطة"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        }
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<section class="hero" #section id="top" aria-label="Welcome">
+  <div class="hero__media" #media>
+    <picture>
+      <source media="(max-width: 767px)" type="image/webp" [srcset]="cfg.media.hero.portrait + '.webp'" />
+      <source media="(max-width: 767px)" [srcset]="cfg.media.hero.portrait + '.jpg'" />
+      <source type="image/webp" [srcset]="cfg.media.hero.landscape + '.webp'" />
+      <img
+        [src]="cfg.media.hero.landscape + '.jpg'"
+        [alt]="cfg.media.hero.alt.en"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+  <app-gold-particles class="hero__particles" [count]="40" [opacity]="0.7" />
+  <div class="hairline-frame" aria-hidden="true"></div>
+
+  <div class="hero__content" #content>
+    <p class="hero__kicker eyebrow" data-hero>{{ copy.kicker.en }}</p>
+    <p class="hero__kicker-ar ar" dir="rtl" lang="ar" data-hero>{{ copy.kicker.ar }}</p>
+
+    <h1 class="hero__names en-script" data-hero>
+      <span>{{ cfg.couple.groom.en }}</span>
+      <span class="hero__amp">&amp;</span>
+      <span>{{ cfg.couple.bride.en }}</span>
+    </h1>
+    <p class="hero__names-ar ar ar-script" dir="rtl" lang="ar" data-hero>
+      {{ cfg.couple.groom.ar }} <span class="hero__waw">و</span> {{ cfg.couple.bride.ar }}
+    </p>
+
+    <div class="hero__ornament" data-hero><app-ornament [width]="220" /></div>
+
+    <p class="hero__headline en" data-hero>{{ copy.headline.en }}</p>
+    <p class="hero__headline ar ar-display" dir="rtl" lang="ar" data-hero>{{ copy.headline.ar }}</p>
+
+    <p class="hero__date en" data-hero><span>{{ cfg.event.dateFull.en }}</span><span class="hero__dot">·</span><span>{{ cfg.venue.name.en }}</span></p>
+    <p class="hero__date ar" dir="rtl" lang="ar" data-hero><span>{{ cfg.event.dateFull.ar }}</span><span class="hero__dot">·</span><span>{{ cfg.venue.name.ar }}</span></p>
+  </div>
+
+  <button type="button" class="hero__scroll" (click)="scrollDown()" [attr.aria-label]="copy.scroll.en + ' / ' + copy.scroll.ar">
+    <span class="hero__scroll-line"></span>
+    <span class="en">{{ copy.scroll.en }}</span>
+    <span class="ar" dir="rtl" lang="ar">{{ copy.scroll.ar }}</span>
+  </button>
+</section>

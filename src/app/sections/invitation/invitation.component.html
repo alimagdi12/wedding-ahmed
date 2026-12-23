@@ -1,0 +1,41 @@
+<section class="section section--ivory invitation" id="invitation" aria-labelledby="invitation-title">
+  <div class="invitation__glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <article class="card paper gilded" appReveal="scale" [revealDuration]="1.4">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner br"></span><span class="corner bl"></span>
+
+      <div class="card__inner" appReveal="stagger" [revealStagger]="0.12" [revealDelay]="0.5" revealStart="top 80%">
+        <div class="card__monogram" aria-hidden="true">
+          <span>{{ initials.groom }}</span><span class="amp">&amp;</span><span>{{ initials.bride }}</span>
+        </div>
+
+        <p class="card__intro en">{{ copy.invitationIntro.en }}</p>
+        <p class="card__intro ar" dir="rtl" lang="ar">{{ copy.invitationIntro.ar }}</p>
+
+        <h2 id="invitation-title" class="card__names en-script">
+          <span>{{ cfg.couple.groom.en }}</span>
+          <span class="card__amp">&amp;</span>
+          <span>{{ cfg.couple.bride.en }}</span>
+        </h2>
+        <p class="card__names-ar ar ar-script" dir="rtl" lang="ar">
+          {{ cfg.couple.groom.ar }} <span class="card__waw">و</span> {{ cfg.couple.bride.ar }}
+        </p>
+
+        <p class="card__body en">{{ copy.invitationBody.en }}</p>
+        <p class="card__body ar" dir="rtl" lang="ar">{{ copy.invitationBody.ar }}</p>
+
+        <app-ornament [width]="200" />
+
+        <p class="card__when en">{{ cfg.event.dateFull.en }}</p>
+        <p class="card__when ar" dir="rtl" lang="ar">{{ cfg.event.dateFull.ar }}</p>
+        @if (time) {
+          <p class="card__time en">{{ time.en }}</p>
+          <p class="card__time ar" dir="rtl" lang="ar">{{ time.ar }}</p>
+        }
+        <p class="card__venue en">{{ cfg.venue.name.en }}</p>
+        <p class="card__venue ar" dir="rtl" lang="ar">{{ cfg.venue.name.ar }}</p>
+      </div>
+    </article>
+  </div>
+</section>

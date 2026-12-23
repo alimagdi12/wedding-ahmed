@@ -1,0 +1,54 @@
+<section class="section section--espresso closing" id="closing" aria-labelledby="closing-title">
+  <app-gold-particles [count]="55" [opacity]="0.7" />
+  <div class="closing__halo" aria-hidden="true"></div>
+
+  <div class="container closing__inner">
+    <svg class="heart" viewBox="0 0 120 120" aria-hidden="true" appReveal="draw" [revealStagger]="0.3" revealStart="top 80%">
+      <path
+        class="heart__outer"
+        pathLength="1"
+        data-draw
+        d="M60 104C34 85 14 68 14 46a19 19 0 0 1 36-9 19 19 0 0 1 36 9c0 22-20 39-36 58z"
+      />
+      <path
+        class="heart__inner"
+        pathLength="1"
+        data-draw
+        d="M60 94C40 78 24 64 24 47a12 12 0 0 1 24-5l12 10 12-10a12 12 0 0 1 24 5c0 17-16 31-36 47z"
+      />
+      <circle class="heart__dot" cx="60" cy="46" r="2.2" data-draw pathLength="1" />
+    </svg>
+
+    <div class="closing__text" appReveal="stagger" [revealStagger]="0.14">
+      <h2 id="closing-title" class="closing__title en">{{ copy.closingTitle.en }}</h2>
+      <h2 class="closing__title ar ar-display" dir="rtl" lang="ar">{{ copy.closingTitle.ar }}</h2>
+
+      <p class="closing__body en">{{ copy.closingBody.en }}</p>
+      <p class="closing__body ar" dir="rtl" lang="ar">{{ copy.closingBody.ar }}</p>
+
+      <app-ornament [width]="200" />
+
+      <p class="closing__with en">{{ copy.withLove.en }}</p>
+      <p class="closing__names en-script">
+        <span class="gold-text">{{ cfg.couple.groom.en }}</span>
+        <span class="closing__amp">&amp;</span>
+        <span class="gold-text">{{ cfg.couple.bride.en }}</span>
+      </p>
+      <p class="closing__with ar" dir="rtl" lang="ar">{{ copy.withLove.ar }}</p>
+      <p class="closing__names-ar ar ar-script" dir="rtl" lang="ar">{{ cfg.couple.groom.ar }} و {{ cfg.couple.bride.ar }}</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p class="footer__line">
+      <span class="en">{{ cfg.event.dateFull.en }} · {{ cfg.venue.name.en }}</span>
+      <span class="footer__sep">✦</span>
+      <span class="ar" dir="rtl" lang="ar">{{ cfg.event.dateFull.ar }} · {{ cfg.venue.name.ar }}</span>
+    </p>
+    @if (cfg.music.credit) {
+      <p class="footer__credit">
+        <a [href]="cfg.music.creditUrl" target="_blank" rel="noopener noreferrer">{{ cfg.music.credit }}</a>
+      </p>
+    }
+  </footer>
+</section>

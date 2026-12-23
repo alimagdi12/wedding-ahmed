@@ -1,0 +1,36 @@
+<section class="section section--cocoa countdown" id="countdown" aria-label="Countdown to the wedding">
+  <app-gold-particles [count]="30" [opacity]="0.5" />
+  <div class="countdown__halo" aria-hidden="true"></div>
+
+  <div class="container">
+    <app-section-heading [title]="copy.countdownTitle" [subtitle]="copy.countdownSub" tone="light" />
+
+    @if (finished()) {
+      <div class="done" appReveal="scale">
+        <svg class="done__heart" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 54C18 44 9 35 9 25a11 11 0 0 1 23-4 11 11 0 0 1 23 4c0 10-9 19-23 29z" />
+        </svg>
+        <p class="done__en en">{{ copy.countdownDone.en }}</p>
+        <p class="done__ar ar ar-display" dir="rtl" lang="ar">{{ copy.countdownDone.ar }}</p>
+      </div>
+    } @else {
+      <div class="units" appReveal="stagger" [revealStagger]="0.12" role="timer" aria-live="off">
+        @for (unit of units(); track unit.key) {
+          <div class="unit">
+            <div class="unit__digits" [attr.aria-label]="unit.value + ' ' + unit.label.en">
+              @for (d of unit.digits; track $index + ':' + d) {
+                <span class="unit__digit">{{ d }}</span>
+              }
+            </div>
+            <span class="unit__rule" aria-hidden="true"></span>
+            <span class="unit__label en">{{ unit.label.en }}</span>
+            <span class="unit__label ar" dir="rtl" lang="ar">{{ unit.label.ar }}</span>
+          </div>
+        }
+      </div>
+
+      <p class="countdown__date en" appReveal [revealDelay]="0.4">{{ cfg.event.dateFull.en }}</p>
+      <p class="countdown__date ar" dir="rtl" lang="ar" appReveal [revealDelay]="0.5">{{ cfg.event.dateFull.ar }}</p>
+    }
+  </div>
+</section>

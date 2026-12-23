@@ -1,0 +1,284 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Global design system — "Chocolate & Champagne"
+   Palette taken from the couple's photo: chocolate dress, gilded pillars, ivory.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* colors */
+  --espresso: #140c09;
+  --cocoa: #2a1812;
+  --chocolate: #4a2c21;
+  --mocha: #7a5240;
+  --caramel: #b08252;
+  --gold: #c9a66b;
+  --gold-deep: #a4803f;
+  --gold-light: #ead9b0;
+  --champagne: #d9be8c;
+  --ivory: #f6efe4;
+  --cream: #efe4d2;
+  --blush: #d8b4a0;
+  --ink: #2b1b14;
+  --ink-soft: #6b5245;
+
+  /* typography */
+  --font-en: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-en-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-ar: 'Noto Naskh Arabic', 'Amiri', serif;
+  --font-ar-display: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-ar-script: 'Aref Ruqaa', 'Amiri', serif;
+
+  /* rhythm */
+  --section-y: clamp(5rem, 12vw, 9rem);
+  --container: 72rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  margin: 0;
+  background: var(--espresso);
+  color: var(--ivory);
+  font-family: var(--font-en);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.intro-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+img, video { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+a { color: inherit; }
+
+/* ───────── Bilingual typography ───────── */
+.en {
+  font-family: var(--font-en);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.ar {
+  font-family: var(--font-ar);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.9;
+}
+.ar-display { font-family: var(--font-ar-display); }
+.ar-script { font-family: var(--font-ar-script); }
+.en-script { font-family: var(--font-en-script); font-weight: 400; }
+
+/* ───────── Layout helpers ───────── */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  overflow: hidden;
+}
+.section--ivory { background: var(--ivory); color: var(--ink); }
+.section--cream { background: var(--cream); color: var(--ink); }
+.section--cocoa { background: var(--cocoa); color: var(--ivory); }
+.section--espresso { background: var(--espresso); color: var(--ivory); }
+
+/* ───────── Eyebrow / labels ───────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  width: 2.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.eyebrow::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+/* ───────── Gold text shimmer ───────── */
+.gold-text {
+  background: linear-gradient(100deg, #a98545 0%, #e9d6a4 30%, #c9a66b 50%, #f3e7c6 70%, #a98545 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: 220% center; }
+}
+
+/* ───────── Buttons ───────── */
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 2rem;
+  border: 1px solid rgba(201, 166, 107, 0.65);
+  border-radius: 999px;
+  color: var(--gold-light);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: linear-gradient(180deg, rgba(201, 166, 107, 0.12), rgba(201, 166, 107, 0.04));
+  backdrop-filter: blur(6px);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), border-color 0.4s;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 240, 200, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+  z-index: -1;
+}
+.btn-gold:hover,
+.btn-gold:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold-light);
+  box-shadow: 0 12px 40px -12px rgba(201, 166, 107, 0.55);
+  outline: none;
+}
+.btn-gold:hover::before,
+.btn-gold:focus-visible::before { transform: translateX(120%); }
+.btn-gold .ar { font-size: 0.95rem; letter-spacing: 0; text-transform: none; line-height: 1; }
+.btn-gold .sep { color: var(--gold); font-size: 0.6rem; }
+
+.btn-dark {
+  @extend .btn-gold;
+  color: var(--chocolate);
+  border-color: rgba(122, 82, 64, 0.5);
+  background: linear-gradient(180deg, rgba(201, 166, 107, 0.22), rgba(201, 166, 107, 0.1));
+}
+.btn-dark:hover,
+.btn-dark:focus-visible { border-color: var(--gold-deep); color: var(--cocoa); }
+
+/* ───────── Paper & gilded card ───────── */
+.paper {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(180deg, #faf5ec 0%, #f3ebdc 100%);
+  color: var(--ink);
+}
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gilded {
+  position: relative;
+  border: 1px solid rgba(164, 128, 63, 0.6);
+  box-shadow: 0 30px 80px -30px rgba(20, 12, 9, 0.6);
+}
+.gilded::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(164, 128, 63, 0.38);
+  pointer-events: none;
+  z-index: 1;
+}
+.gilded > .corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23a4803f' stroke-linecap='round'%3E%3Cpath d='M8 44V8h36' stroke-width='1.1'/%3E%3Cpath d='M14 44V14h30' stroke-width='.55' opacity='.7'/%3E%3Cpath d='M8 8l9 9' stroke-width='.7' opacity='.8'/%3E%3Cpath d='M8 2.5l3.5 5.5L8 13.5 4.5 8z' fill='%23a4803f' stroke='none'/%3E%3Ccircle cx='19' cy='19' r='1.3' fill='%23a4803f' stroke='none'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+.gilded > .corner.tl { top: 4px; left: 4px; }
+.gilded > .corner.tr { top: 4px; right: 4px; transform: rotate(90deg); }
+.gilded > .corner.br { bottom: 4px; right: 4px; transform: rotate(180deg); }
+.gilded > .corner.bl { bottom: 4px; left: 4px; transform: rotate(270deg); }
+
+/* ───────── Thin gold hairline frame used over photos ───────── */
+.hairline-frame {
+  position: absolute;
+  inset: clamp(0.9rem, 2.5vw, 1.75rem);
+  border: 1px solid rgba(217, 190, 140, 0.35);
+  pointer-events: none;
+}
+.hairline-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(217, 190, 140, 0.18);
+}
+
+/* ───────── Reveal directive: hide until measured ───────── */
+[appReveal] { visibility: hidden; }
+
+/* ───────── Shared keyframes ───────── */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes roll-in {
+  from { transform: translateY(55%); opacity: 0; filter: blur(2px); }
+  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [appReveal] { visibility: visible; }
+}
+
+/* ───────── Selection & focus ───────── */
+::selection { background: rgba(201, 166, 107, 0.35); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
